@@ -25,4 +25,11 @@ JWT_SECRET=test
 
 base url start from :-http://locahhost:6000/api/v1
 
-1 /user/login - login url
+1 /user/auth/login 
+2./user/auth/me
+3./user/auth/list
+4./user/auth/create
+
+roles
+
+1./roles/info/list

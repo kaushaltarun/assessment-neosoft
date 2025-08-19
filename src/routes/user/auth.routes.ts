@@ -9,5 +9,6 @@ const router =Router();
 router.post("/login",validate(authValidation.login),authUserController.login)
 router.post("/create",auth([UserRole.CA]),validate(authValidation.createUser),authUserController.createUser)
 router.get("/me",auth(),validate(authValidation.createUser),authUserController.userProfile)
+router.get("/list",auth([UserRole.CA]),validate(authValidation.userlisting),authUserController.getAllUsers)
 
 export default router

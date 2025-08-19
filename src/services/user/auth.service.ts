@@ -6,6 +6,11 @@ import { generateToken } from "../../utils/common";
 import { Company } from "../../entities/company.entity";
 import { Role } from "../../entities/role.entity";
 
+interface PaginationData {
+  limit: number;
+  page: number;
+}
+
 const createUser = async (req: Request): Promise<void> => {
   let data: IUser = req.body;
   let authUser = req.user;
@@ -52,13 +57,13 @@ const createUser = async (req: Request): Promise<void> => {
 };
 
 const login = async (data: ILogin): Promise<Object> => {
-  console.log({ data });
+  
   let userData = await User.findOne({
     where: { email: data.email },
     relations: ["role", "company"],
   });
 
-  console.log(userData);
+ 
 
   if (!userData) {
     throw new ApiError("User not found", 401);
@@ -101,4 +106,23 @@ const userProfile = async (req: Request): Promise<Object> => {
   };
 };
 
-export { createUser, login, userProfile };
+
+const userlisting=async(data:PaginationData,authUser:Request)=>{
+  let {limit,page}=data;
+  let skip=limit*page;
+
+    const [users, total] = await User.findAndCount({
+    where: { company: { id: authUser.user?.company?.id }, isDeleted: false },
+    relations: ["role", "company"],
+    take: limit,
+    skip: skip,
+    order: { id: "ASC" }, // optional ordering
+  });
+
+  return {
+    users,
+    total
+  }
+}
+
+export { createUser, login, userProfile,userlisting };
