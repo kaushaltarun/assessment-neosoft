@@ -21,7 +21,7 @@ JWT_SECRET=test
 #### 1.2. Running
 ```$ npm run dev```
 
-### api routes
+### 2. api routes
 
 base url start from :-http://locahhost:6000/api/v1
 

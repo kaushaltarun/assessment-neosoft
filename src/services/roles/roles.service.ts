@@ -17,7 +17,11 @@ const roleList = async (req: Request) => {
     relations: ["role"],
   });
 
+  console.log(users)
+
   const assignedRoleIds = users.filter((u) => u.role).map((u) => u.role.id);
+
+  console.log(assignedRoleIds)
 
   const roles = await Role.find({
     where: {

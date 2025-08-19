@@ -28,7 +28,7 @@ async function startServer() {
     await ensureDatabase();
     await AppDataSource.initialize();
     console.log("Database connected successfully");
-      await seedRoles();
+      // await seedRoles();
     app.listen(PORT, () => {
       console.log(`Server running at http://localhost:${PORT}`);
     });

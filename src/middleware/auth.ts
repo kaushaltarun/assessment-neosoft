@@ -33,7 +33,7 @@ export const auth = (allowedRoles: string[] = []) => {
         throw new ApiError("Unauthorized: User not found", 401);
       }
 
-      console.log({user})
+    
 
       if (allowedRoles.length > 0 && !allowedRoles.includes(user.role.name)) {
         throw new ApiError("Forbidden: Insufficient permissions", 403);
