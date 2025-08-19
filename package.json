@@ -7,7 +7,11 @@
     "dev": "ts-node-dev --respawn --transpile-only src/index.ts",
     "build": "tsc",
     "start": "nodemon dist/index.js",
-    "typeorm": "ts-node-dev ./node_modules/typeorm/cli"
+    "typeorm": "ts-node-dev ./node_modules/typeorm/cli",
+     "migration:generate": "typeorm-ts-node-commonjs migration:generate -d src/config/data.source.ts",
+  "migration:create": "typeorm-ts-node-commonjs migration:create src/migrations",
+  "migration:run": "typeorm-ts-node-commonjs migration:run -d src/config/data.source.ts",
+  "migration:revert": "typeorm-ts-node-commonjs migration:revert -d src/config/data.source.ts"
   },
   "keywords": [],
   "author": "tarunkaushal255@gmail.com",
