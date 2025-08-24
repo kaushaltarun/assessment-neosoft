@@ -30,7 +30,7 @@ async function startServer() {
     console.log("Database connected successfully");
       // await seedRoles();
     app.listen(PORT, () => {
-      console.log(`Server running at http://localhost:${PORT}`);
+      console.log(`Server running on http://localhost:${PORT}, PID: ${process.pid}`);
     });
   } catch (error) {
     console.error("Error starting server:", error);

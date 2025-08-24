@@ -12,7 +12,10 @@ app.use(morgan("dev"));
 app.use("/api/v1",router);
 
 app.get("/welcome",(req:Request,res:Response)=>{
-   return res.status(201).json({messsage:"hello from server"})
+     const pid = process.pid;           // OS process ID
+  const pmId = process.env.pm_id;    // PM2 worker ID
+  console.log(`Request handled by Worker PID: ${pid}, PM2 ID: ${pmId}`);
+  res.send(`Hello from Worker PID: ${pid}, PM2 ID: ${pmId}`);
 })
 
 app.use(errorHandler)
