@@ -18,7 +18,7 @@ export const generateToken = (payload: object, expiresInSeconds: number = 5 * 60
 
 export const successResponse = (
   res: Response,
-  data: any,
+  data?: any,
   message: string = "Success",
   status: number = 200
 ) => {
@@ -30,16 +30,24 @@ export const successResponse = (
   });
 };
 
-
-export const errorResponse = (
-  res: Response,
-  message: string = "Error",
-  status: number = 500
-) => {
-  return res.status(status).json({
-    statusCode:status,
+export function errorResponse(res: Response, message: string, statusCode: number) {
+  return res.status(statusCode).json({
+    success: false,
+    statusCode,
     message,
   });
-};
+}
+
+
+// export const errorResponse = (
+//   res: Response,
+//   message: string = "Error",
+//   status: number = 500
+// ) => {
+//   return res.status(status).json({
+//     statusCode:status,
+//     message,
+//   });
+// };
 
 

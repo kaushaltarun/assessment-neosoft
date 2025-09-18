@@ -1,14 +1,9 @@
 
-
-
 export interface IUser{
     name:string;
-    id:number;
     email:string;
     password:string;
     isDeleted:boolean;
-    companyId?:number;
-    roleId?:number
 
 }
 
@@ -22,6 +17,10 @@ export interface IAuthUser {
 
 
 export interface ILogin{
-     email:string;
+     user:string;
     password:string;
+}
+
+interface ILoginResponse {
+  userData: Object; 
 }

@@ -1,39 +1,29 @@
-import dotenv from "dotenv";
-import app from "./app";
-import { AppDataSource } from "./config/data.source";
-import mysql from "mysql2/promise";
-import { seedRoles } from "./config/seed";
-
-dotenv.config({quiet:true});
+import dotenv from 'dotenv';
+dotenv.config({ quiet: true });
+import mongoose from 'mongoose';
+import app from './app';
+import run from './utils/bootstrap';
 
 const PORT = process.env.PORT || 5000;
+const MONGO_URL:any= process.env.MONGODB_URL;
 
-async function ensureDatabase() {
-  const connection = await mysql.createConnection({
-    host: process.env.DB_HOST,
-    port: Number(process.env.DB_PORT) || 3306,
-    user: process.env.DB_USER,
-    password: process.env.DB_PASSWORD,
-  });
-
-  await connection.query(
-    `CREATE DATABASE IF NOT EXISTS \`${process.env.DB_NAME}\`;`
-  );
-  await connection.end();
+if (!MONGO_URL) {
+  console.error('MONGO_URL not defined in .env');
+  process.exit(1);
 }
 
 async function startServer() {
   try {
-
-    await ensureDatabase();
-    await AppDataSource.initialize();
-    console.log("Database connected successfully");
-      // await seedRoles();
+    
+    await mongoose.connect(MONGO_URL);
+    console.log('Database connected successfully');
     app.listen(PORT, () => {
-      console.log(`Server running on http://localhost:${PORT}, PID: ${process.pid}`);
+      console.log(`Server running at http://localhost:${PORT} `);
     });
+    run();
   } catch (error) {
-    console.error("Error starting server:", error);
+    console.error('Error starting server:', error);
+    process.exit(1); 
   }
 }
 

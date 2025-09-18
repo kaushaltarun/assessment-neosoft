@@ -1,6 +1,8 @@
 import { Router } from "express";
 import authUserRoutes from "../routes/user/auth.routes";
-import rolesRoutes from "../routes/roles/role.routes";
+import authAdminRoutes from "../routes/admin/auth.routes";
+import adminUserRoutes from "../routes/admin/user.routes";
+import orderRoutes from "../routes/order/order.routes"
 
 const router = Router();
 
@@ -10,9 +12,17 @@ const defaultRouter = [
     route: authUserRoutes,
   },
   {
-    path: "/roles/info",
-    route: rolesRoutes,
+    path:"/admin/auth",
+    route:authAdminRoutes
   },
+  {
+     path:"/admin/user",
+    route:adminUserRoutes
+  },
+  {
+     path:"/app/order",
+     route:orderRoutes
+  }
 ];
 
 defaultRouter.forEach((routes) => {

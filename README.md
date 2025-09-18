@@ -9,27 +9,28 @@ npm install
 ```
 
 
-DB_PORT={port_db}
-DB_HOST={your_host}
-DB_USER={your_user}
-DB_PASSWORD={your_password}
-DB_NAME={your_db}
+MONGODB_URL={MONGODB_URL}
 PORT={your_running_port}
 JWT_SECRET=test
 ```
 
-#### 1.2. Running
+#### 1.2. Running for development mode
 ```$ npm run dev```
+
+#### 1.3 Running for production mode
+```$ pm2 start```
 
 ### 2. api routes
 
-base url start from :-http://locahhost:6000/api/v1
+base url start from :-http://locahhost:30001/api/v1
 
-1 /user/auth/login 
-2./user/auth/me
-3./user/auth/list
-4./user/auth/create
+admin url :- http://locahhost:30001/api/v1/admin
+client url:- http://locahhost:30001/api/v1/user
+employee(PM & IM) url :- http://locahhost:30001/api/v1/employee
 
-roles
+### 3. swagger routes url
 
-1./roles/info/list
+swagger docs: - http://localhost:30001/api-docs/
+
+
+
